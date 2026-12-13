@@ -105,16 +105,16 @@ table {
 .dot-field {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 8px;
+  gap: 8px;
+  padding: 0 5px;
   min-width: 0;
 }
 
 .dot {
   display: inline-block;
-  flex: 0 0 19px;
-  width: 19px;
-  height: 19px;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
   background: #000;
   border-radius: 50%;
 }
@@ -234,13 +234,13 @@ input[type=checkbox] {
   line-height: 1.2;
 }
 
-/* 서명 */
+/* 서명 (PC 한 줄 유지 및 글자 크기 조정) */
 .signature-area {
-  width: 50%;
+  width: 60%;
   min-width: 0;
   margin-left: auto;
   border: 4px solid black;
-  padding: 2px 5px 4px;
+  padding: 4px 8px 6px;
 }
 
 .date-row {
@@ -265,33 +265,60 @@ input[type=checkbox] {
 
 .sign-row {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 2px;
-  font-size: 20px;
+  gap: 6px;
+  font-size: 19px;
   font-weight: bold;
-  margin-top: 2px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.sign-row span {
+  flex-shrink: 0;
 }
 
 .applicant {
-  width: 100px;
+  flex: 1 1 auto;
+  width: auto;
   min-width: 0;
   border: 0;
   border-bottom: 1px solid black;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: bold;
   text-align: center;
   outline: none;
 }
 
+.signature-pad {
+  position: relative;
+  width: 100%;
+  margin-top: 4px;
+}
 .signature-canvas {
   display: block;
   width: 100%;
-  height: 60px;
+  height: 65px;
   border: 1px solid #aaa;
   background: #fff;
   touch-action: none;
-  margin-top: 2px;
+}
+.signature-guide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, .28);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  pointer-events: none;
+  user-select: none;
+}
+.signature-pad.has-signature .signature-guide {
+  display: none;
 }
 
 .signature-tools {
@@ -507,7 +534,7 @@ input[type=checkbox] {
 
   .sign-row {
     font-size: 12px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .applicant {
@@ -640,8 +667,6 @@ input[type=checkbox] {
   .action-buttons { display: none !important; }
 }
 
-
-
 /* 모바일에서도 A4 한 장 비율 유지 + 한 화면에 맞춤 */
 .page-frame {
   width: 870px;
@@ -704,8 +729,8 @@ input[type=checkbox] {
     font-size: inherit !important;
     padding: 0 2px !important;
   }
-  .dot-field { gap: 12px !important; padding: 0 8px !important; }
-  .dot { flex: 0 0 19px !important; width: 19px !important; height: 19px !important; }
+  .dot-field { gap: 8px !important; padding: 0 5px !important; }
+  .dot { flex: 0 0 18px !important; width: 18px !important; height: 18px !important; }
   .notice { border-width: 5px !important; padding: 8px 10px !important; font-size: 16px !important; line-height: 1.45 !important; }
   .notice-line { flex-wrap: nowrap !important; gap: 12px !important; }
   .notice-check { font-size: 14px !important; }
@@ -728,8 +753,9 @@ input[type=checkbox] {
   .signature-area { width: 50% !important; border-width: 4px !important; padding: 5px 8px 4px !important; }
   .date-row { gap: 6px !important; font-size: 16px !important; }
   .date-row input { width: 46px !important; font-size: 16px !important; }
-  .sign-row { flex-wrap: nowrap !important; font-size: 15px !important; gap: 2px !important; }
-  .applicant { width: 90px !important; }
+  .sign-row { flex-wrap: nowrap !important; font-size: 15px !important; gap: 4px !important; }
+  .applicant { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; font-size: 15px !important; }
+  .signature-guide { font-size: 22px !important; }
   .signature-canvas { height: 65px !important; }
   .signature-tools { margin-top: 4px !important; }
   .signature-tools button { min-height: 30px; font-size: 13px; padding: 3px 8px; }
@@ -750,7 +776,6 @@ input[type=checkbox] {
   .paper { padding-left: 30px !important; padding-right: 30px !important; }
   .privacy-table th, .privacy-table td { font-size: 12px !important; }
 }
-
 /* JPG 저장은 A4 원본 전체를 고해상도로 캡처 */
 </style>
 </head>
@@ -772,11 +797,11 @@ input[type=checkbox] {
 
   <table class="main-table">
     <colgroup>
-      <col style="width:18%">
-      <col style="width:18%">
-      <col style="width:21%">
-      <col style="width:18%">
-      <col style="width:25%">
+      <col style="width:15%">
+      <col style="width:13%">
+      <col style="width:35%">
+      <col style="width:15%">
+      <col style="width:22%">
     </colgroup>
 
     <tr>
@@ -810,7 +835,7 @@ input[type=checkbox] {
       <td>
         <div class="dot-field">
           <span class="dot"></span>
-          <input class="dot-input" aria-label="성명">
+          <input class="dot-input" id="applicantName" aria-label="성명" autocomplete="name">
         </div>
       </td>
       <td class="gray">휴대폰 번호</td>
@@ -955,7 +980,6 @@ input[type=checkbox] {
     const today = new Date();
 
     const year = today.getFullYear();
-    // 한 자릿수일 경우 앞에 '0'을 채워 두 자릿수로 만듦 (예: 5 -> '05')
     const month = String(today.getMonth() + 1).padStart(2, '0');
     const day = String(today.getDate()).padStart(2, '0');
 
@@ -967,11 +991,14 @@ input[type=checkbox] {
 
       <div class="sign-row">
         <span>위 신청인</span>
-        <input class="applicant" type="text" placeholder="성   명">
+        <input class="applicant" id="signatureName" type="text" maxlength="30" placeholder="성명" aria-label="서명란 신청인 성명" readonly>
         <span>서명 또는 (인)</span>
       </div>
 
-      <canvas id="signature" class="signature-canvas"></canvas>
+      <div class="signature-pad" id="signaturePad">
+        <canvas id="signature" class="signature-canvas"></canvas>
+        <div class="signature-guide" aria-hidden="true">성명 정자로 기입 바랍니다.</div>
+      </div>
 
       <div class="signature-tools">
         <button type="button" onclick="clearSignature()">서명 지우기</button>
@@ -1007,7 +1034,6 @@ async function saveAsJpg() {
   const originalText = button.textContent;
   button.textContent = "이미지 생성 중...";
   try {
-    // 입력 내용과 서명 캔버스를 포함해 문서 본문만 JPG로 저장합니다.
     const canvasImage = await html2canvas(paper, {
       scale: Math.max(3, (window.devicePixelRatio || 1) * 2),
       backgroundColor: "#ffffff",
@@ -1041,6 +1067,11 @@ const ctx = canvas.getContext("2d");
 
 let drawing = false;
 let signed = false;
+const signaturePad = document.getElementById("signaturePad");
+
+function updateSignatureGuide() {
+  signaturePad.classList.toggle("has-signature", signed);
+}
 
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
@@ -1077,6 +1108,7 @@ canvas.addEventListener("pointerdown", e => {
   e.preventDefault();
   drawing = true;
   signed = true;
+  updateSignatureGuide();
   canvas.setPointerCapture(e.pointerId);
   const p = getPosition(e);
   ctx.beginPath();
@@ -1101,12 +1133,15 @@ canvas.addEventListener("pointercancel", stopDrawing);
 function clearSignature() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   signed = false;
+  updateSignatureGuide();
 }
 
-window.addEventListener("load", resizeCanvas);
+window.addEventListener("load", () => {
+  resizeCanvas();
+  updateSignatureGuide();
+});
 window.addEventListener("resize", resizeCanvas);
 
-// 동의와 미동의는 동시에 선택하지 않도록 설정
 document.querySelectorAll('input[name="privacy"]').forEach(el => {
   el.addEventListener("change", () => {
     if (el.checked) {
@@ -1139,6 +1174,24 @@ document.querySelectorAll('input[name="privacy"]').forEach(el => {
   window.addEventListener("resize", updateA4Scale);
   window.addEventListener("orientationchange", updateA4Scale);
 })();
+</script>
+
+
+<script>
+  // 상단 신청자 성명을 서명란 성명에 실시간으로 반영
+  window.addEventListener("DOMContentLoaded", () => {
+    const sourceName = document.getElementById("applicantName");
+    const signatureName = document.getElementById("signatureName");
+    if (!sourceName || !signatureName) return;
+
+    const syncName = () => {
+      signatureName.value = sourceName.value;
+    };
+
+    sourceName.addEventListener("input", syncName);
+    sourceName.addEventListener("change", syncName);
+    syncName();
+  });
 </script>
 
 </body>
